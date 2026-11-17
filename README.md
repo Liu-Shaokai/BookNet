@@ -4,16 +4,17 @@
 
 <div align="center">
   <a href="https://arxiv.org/abs/2601.21938"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2601.21938-CE0000?logo=arXiv&logoColor=white&labelColor=gray"></a>
+  <a href="https://huggingface.co/datasets/skliu520/Book3D"><img alt="HuggingFace Dataset" src="https://img.shields.io/badge/🤗_HuggingFace-Book3D-FFBF00?labelColor=gray"></a>
   <a href="https://huggingface.co/datasets/skliu520/Book100"><img alt="HuggingFace Dataset" src="https://img.shields.io/badge/🤗_HuggingFace-Book100-FFBF00?labelColor=gray"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-008844?logo=opensourceinitiative&logoColor=white&labelColor=gray"></a>
 </div>
 
-Official implementation of [**Dual-Page Book Image Rectification via Cross-Page Attention**](https://arxiv.org/abs/2601.21938).
+Official implementation of [**Dual-Page Book Image Rectification via Cross-Page Attention**](https://ieeexplore.ieee.org/document/11749602) ([arXiv](https://arxiv.org/abs/2601.21938)).
 
 BookNet rectifies photographed dual-page book images by explicitly modeling the geometric correlation between the two facing pages with a cross-page attention mechanism. We also release **Book3D**, a large-scale synthetic training set of dual-page book distortions, and **Book100**, a real-world benchmark for evaluation.
 
 
-🔥 **Good news! Our work has been accepted by IEEE Transactions on Multimedia.**
+🔥 **Good news! Our work has been accepted by [IEEE Transactions on Multimedia](https://ieeexplore.ieee.org/document/11749602).**
 
 
 ## Model
@@ -22,10 +23,10 @@ The model is defined in [`BookNet.py`](./BookNet.py) in the root directory.
 
 ## Datasets
 
-| Dataset | Type | Link |
-| --- | --- | --- |
-| Book3D | Synthetic training set | [Baidu Netdisk](https://pan.baidu.com/s/1aBL9MYqcRviWMeErxEYMBA?pwd=5hcf) (code: `5hcf`) |
-| Book100 | Real-world benchmark | [Hugging Face](https://huggingface.co/datasets/skliu520/Book100/) |
+| Dataset | Type | Hugging Face | Baidu Netdisk |
+| --- | --- | --- | --- |
+| Book3D | Synthetic training set | [skliu520/Book3D](https://huggingface.co/datasets/skliu520/Book3D) | [Link](https://pan.baidu.com/s/1aBL9MYqcRviWMeErxEYMBA?pwd=5hcf) (code: `5hcf`) |
+| Book100 | Real-world benchmark | [skliu520/Book100](https://huggingface.co/datasets/skliu520/Book100) | [Link](https://pan.baidu.com/s/1dVh4reB4p3XWy7UBa6nxww?pwd=jynf) (code: `jynf`) |
 
 > ⚠️ **Note.** Book3D and Book100 are released **for non-commercial scientific research purposes only**. The book pages contained in these datasets may be subject to third-party copyright, and the datasets must not be used for any commercial purpose or redistributed for commercial use. By downloading them you agree to these terms.
 
