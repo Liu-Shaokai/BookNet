@@ -21,6 +21,31 @@ BookNet rectifies photographed dual-page book images by explicitly modeling the 
 
 The model is defined in [`BookNet.py`](./BookNet.py) in the root directory.
 
+Pre-trained weights are available at 🤗 [skliu520/BookNet](https://huggingface.co/skliu520/BookNet) (MD5: `2fa1d8483a151de7c245f712329db2a8`). Download `BookNet.pth` to the repository root.
+
+## Inference
+
+Install the dependencies:
+
+```bash
+pip install torch torchvision opencv-python pillow numpy
+```
+
+Run batch rectification with [`infer.py`](./infer.py):
+
+```bash
+# default: model=./BookNet.pth, input=../Book100/distorted, output=./results
+python infer.py
+
+# custom paths
+python infer.py \
+  --model /path/to/BookNet.pth \
+  --input /path/to/input_images \
+  --output /path/to/output
+```
+
+Input images are resized to 288×288 for the network; the rectified output keeps the original resolution. CPU is supported, and a CUDA device is used automatically when available.
+
 ## Datasets
 
 | Dataset | Type | Hugging Face | Baidu Netdisk |
