@@ -18,14 +18,18 @@ BookNet rectifies photographed dual-page book images by explicitly modeling the 
 
 🔥 **Good news! Our work has been accepted by [IEEE Transactions on Multimedia](https://ieeexplore.ieee.org/document/11749602).**
 
-✨ **Try it online:** we have released the pre-trained weights at 🤗 [skliu520/BookNet](https://huggingface.co/skliu520/BookNet) and deployed an online demo — visit [**booknet.doctrp.top**](https://booknet.doctrp.top/) to experience BookNet rectification in your browser.
+✨ **Try it online:** we have released the pre-trained weights at 🤗 [skliu520/BookNet](https://huggingface.co/skliu520/BookNet) and deployed an online demo — visit [**booknet.doctrp.top**](https://booknet.doctrp.top/) or our 🤗 [Hugging Face Space](https://huggingface.co/spaces/skliu520/BookNet) to experience BookNet rectification in your browser.
 
 
 ## Model
 
 The model is defined in [`BookNet.py`](./BookNet.py) in the root directory.
 
-Pre-trained weights are available at 🤗 [skliu520/BookNet](https://huggingface.co/skliu520/BookNet) (MD5: `2fa1d8483a151de7c245f712329db2a8`). Download `BookNet.pth` to the repository root.
+Pre-trained weights (`BookNet.pth`, MD5: `2fa1d8483a151de7c245f712329db2a8`) are available at the links below. Download `BookNet.pth` to the repository root.
+
+| Model | Hugging Face | Baidu Netdisk | Online Demo |
+| --- | --- | --- | --- |
+| BookNet (`BookNet.pth`) | [skliu520/BookNet](https://huggingface.co/skliu520/BookNet) | [Link](https://pan.baidu.com/s/17wE7_cE7QKZZwMuAnEimig?pwd=j5jm) (code: `j5jm`) | [Self-hosted](https://booknet.doctrp.top/) · [Hugging Face Space](https://huggingface.co/spaces/skliu520/BookNet) |
 
 ## Inference
 
@@ -81,3 +85,7 @@ The code in this repository is released under the [MIT License](./LICENSE). Note
 ## Acknowledgement
 
 The codes are largely based on [DocUNet](https://www3.cs.stonybrook.edu/~cvl/docunet.html), [DewarpNet](https://github.com/cvlab-stonybrook/DewarpNet), [UVDoc](https://github.com/tanguymagne/UVDoc) and [PaddleOCR-VL](https://github.com/PaddlePaddle/PaddleOCR/). Thanks for their wonderful works.
+
+## Contact
+
+For commercial usage, please contact Shaokai Liu ([liushoakai@hfut.edu.cn](liushoakai@hfut.edu.cn)).
