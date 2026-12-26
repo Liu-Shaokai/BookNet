@@ -6,6 +6,8 @@
   <a href="https://arxiv.org/abs/2601.21938"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2601.21938-CE0000?logo=arXiv&logoColor=white&labelColor=gray"></a>
   <a href="https://huggingface.co/datasets/skliu520/Book3D"><img alt="HuggingFace Dataset" src="https://img.shields.io/badge/🤗_HuggingFace-Book3D-FFBF00?labelColor=gray"></a>
   <a href="https://huggingface.co/datasets/skliu520/Book100"><img alt="HuggingFace Dataset" src="https://img.shields.io/badge/🤗_HuggingFace-Book100-FFBF00?labelColor=gray"></a>
+  <a href="https://huggingface.co/skliu520/BookNet"><img alt="HuggingFace Model" src="https://img.shields.io/badge/🤗_HuggingFace-BookNet-FFBF00?labelColor=gray"></a>
+  <a href="https://booknet.doctrp.top/"><img alt="Demo" src="https://img.shields.io/badge/🚀-Online_Demo-7B61FF?labelColor=gray"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-008844?logo=opensourceinitiative&logoColor=white&labelColor=gray"></a>
 </div>
 
@@ -15,6 +17,8 @@ BookNet rectifies photographed dual-page book images by explicitly modeling the 
 
 
 🔥 **Good news! Our work has been accepted by [IEEE Transactions on Multimedia](https://ieeexplore.ieee.org/document/11749602).**
+
+✨ **Try it online:** we have released the pre-trained weights at 🤗 [skliu520/BookNet](https://huggingface.co/skliu520/BookNet) and deployed an online demo — visit [**booknet.doctrp.top**](https://booknet.doctrp.top/) to experience BookNet rectification in your browser.
 
 
 ## Model
