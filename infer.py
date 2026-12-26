@@ -39,7 +39,7 @@ def load_model(model, pth_path):
         pretrained = {k[7:]: v for k, v in pretrained.items()}
 
     model.load_state_dict(pretrained, strict=True)
-    print(f"[权重] 严格加载成功，共 {len(pretrained)} 个 key")
+    print(f"[weights] strict load succeeded, {len(pretrained)} keys")
     return model
 
 
@@ -75,10 +75,10 @@ def rectify(img_path, model, device):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='BookNet 文档矫正推理')
-    parser.add_argument('--model',  default=DEFAULT_MODEL, help='模型权重路径 (.pth)')
-    parser.add_argument('--input',  default=DEFAULT_INPUT, help='输入图像目录')
-    parser.add_argument('--output', default=DEFAULT_OUTPUT, help='输出结果目录')
+    parser = argparse.ArgumentParser(description='BookNet book page rectification')
+    parser.add_argument('--model',  default=DEFAULT_MODEL, help='path to model weights (.pth)')
+    parser.add_argument('--input',  default=DEFAULT_INPUT, help='input image directory')
+    parser.add_argument('--output', default=DEFAULT_OUTPUT, help='output result directory')
     args = parser.parse_args()
 
     model_path = os.path.abspath(args.model)
@@ -86,21 +86,21 @@ def main():
     output_dir = os.path.abspath(args.output)
 
     if not os.path.isfile(model_path):
-        raise FileNotFoundError(f"模型文件不存在: {model_path}")
+        raise FileNotFoundError(f"model file not found: {model_path}")
     if not os.path.isdir(input_dir):
-        raise FileNotFoundError(f"输入目录不存在: {input_dir}")
+        raise FileNotFoundError(f"input directory not found: {input_dir}")
 
     os.makedirs(output_dir, exist_ok=True)
 
     device = get_device()
-    print(f"设备: {device}")
+    print(f"device: {device}")
 
-    print(f"加载模型: {model_path}")
+    print(f"loading model: {model_path}")
     model = Net()
     load_model(model.booknet, model_path)
     model = model.to(device)
     model.eval()
-    print("模型加载完成")
+    print("model loaded")
 
     exts = ('*.jpg', '*.JPG', '*.jpeg', '*.JPEG', '*.png', '*.PNG')
     img_list = []
@@ -109,10 +109,10 @@ def main():
     img_list = sorted(img_list)
 
     if not img_list:
-        print(f"在 {input_dir} 中未找到图像文件")
+        print(f"no image files found in {input_dir}")
         return
 
-    print(f"共找到 {len(img_list)} 张图像，输出到: {output_dir}")
+    print(f"found {len(img_list)} image(s), output to: {output_dir}")
     print('-' * 50)
 
     t0 = time.time()
@@ -128,13 +128,13 @@ def main():
             elapsed = time.time() - t_start
             print(f"[{i:3d}/{len(img_list)}] {fname}  →  {elapsed:.2f}s")
         except Exception as e:
-            print(f"[{i:3d}/{len(img_list)}] {fname}  ×  错误: {e}")
+            print(f"[{i:3d}/{len(img_list)}] {fname}  x  error: {e}")
 
     total = time.time() - t0
     print('-' * 50)
-    print(f"完成！{len(img_list)} 张，总耗时 {total:.1f}s，"
-          f"平均 {total/len(img_list):.2f}s/张")
-    print(f"结果保存在: {output_dir}")
+    print(f"done! {len(img_list)} image(s), total {total:.1f}s, "
+          f"avg {total/len(img_list):.2f}s/image")
+    print(f"results saved to: {output_dir}")
 
 
 if __name__ == '__main__':
