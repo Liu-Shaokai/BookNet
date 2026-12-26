@@ -43,16 +43,21 @@ def load_model(model, pth_path):
     return model
 
 
-def rectify(img_path, model):
+def get_device():
+    if torch.cuda.is_available():
+        return torch.device('cuda')
+    if torch.backends.mps.is_available():
+        return torch.device('mps')
+    return torch.device('cpu')
+
+
+def rectify(img_path, model, device):
     model.eval()
     im_ori = np.array(Image.open(img_path).convert('RGB')) / 255.0
     h, w, _ = im_ori.shape
 
     im = cv2.resize(im_ori, (288, 288)).transpose(2, 0, 1)
-    im_tensor = torch.from_numpy(im).float().unsqueeze(0)
-
-    if torch.cuda.is_available():
-        im_tensor = im_tensor.cuda()
+    im_tensor = torch.from_numpy(im).float().unsqueeze(0).to(device)
 
     with torch.no_grad():
         bm_full = model(im_tensor).cpu()
@@ -87,7 +92,7 @@ def main():
 
     os.makedirs(output_dir, exist_ok=True)
 
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = get_device()
     print(f"设备: {device}")
 
     print(f"加载模型: {model_path}")
@@ -118,7 +123,7 @@ def main():
 
         try:
             t_start = time.time()
-            rectified = rectify(img_path, model)
+            rectified = rectify(img_path, model, device)
             cv2.imwrite(out_path, rectified)
             elapsed = time.time() - t_start
             print(f"[{i:3d}/{len(img_list)}] {fname}  →  {elapsed:.2f}s")
